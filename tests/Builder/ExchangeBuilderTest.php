@@ -8,13 +8,14 @@ namespace Pccomponentes\Amqp\Tests\Builder;
 
 use Pccomponentes\Amqp\Builder\ExchangeBuilder;
 use PhpAmqpLib\Channel\AMQPChannel;
+use PhpAmqpLib\Wire\AMQPTable;
 use PHPUnit\Framework\TestCase;
 
 class ExchangeBuilderTest extends TestCase
 {
     private $channel;
 
-    public function setUp()
+    public function setUp(): void
     {
         $this->channel = $this->getMockBuilder(AMQPChannel::class)
             ->disableOriginalConstructor()
@@ -52,9 +53,9 @@ class ExchangeBuilderTest extends TestCase
                 true,
                 true,
                 false,
-                [
+                new AMQPTable([
                     'alternate-exchange' => 'alternate_exchange_name'
-                ],
+                ]),
                 null
             ],
             $returned
@@ -63,11 +64,11 @@ class ExchangeBuilderTest extends TestCase
 
     /**
      * @test
-     * @expectedException \InvalidArgumentException
      */
-    public function unknowType()
+    public function acceptsCustomExchangeType()
     {
-        $builder = new ExchangeBuilder('example', 'unknow');
-        $builder->build($this->channel);
+        $builder = new ExchangeBuilder('example', 'x-delayed-message');
+
+        $this->assertSame('x-delayed-message', $builder->build($this->channel)[1]);
     }
 }

@@ -11,6 +11,7 @@ use Pccomponentes\Amqp\Subscriber\SubscriberMessage;
 use PhpAmqpLib\Message\AMQPMessage;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\MessageBusInterface;
 
 class MessageBusSusbcriberCallbackTest extends TestCase
@@ -18,11 +19,11 @@ class MessageBusSusbcriberCallbackTest extends TestCase
     /** @var MockObject */
     private $bus;
 
-    public function setUp()
+    public function setUp(): void
     {
         $this->bus = $this->getMockBuilder(MessageBusInterface::class)
             ->disableOriginalConstructor()
-            ->setMethods(['dispatch'])
+            ->onlyMethods(['dispatch'])
             ->getMock();
     }
 
@@ -36,7 +37,8 @@ class MessageBusSusbcriberCallbackTest extends TestCase
         $this->bus
             ->expects($this->once())
             ->method('dispatch')
-            ->with($this->equalTo($message));
+            ->with($this->identicalTo($message))
+            ->willReturn(new Envelope($message));
 
         $callback->execute($message);
     }

@@ -152,7 +152,9 @@ Mas información:
 include __DIR__ . '/../vendor/autoload.php';
 
 use PhpAmqpLib\Connection\AMQPStreamConnection;
+use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\Middleware\MiddlewareInterface;
+use Symfony\Component\Messenger\Middleware\StackInterface;
 use Symfony\Component\Messenger\MessageBus;
 use Pccomponentes\Amqp\Builder\BasicConsumeBuilder;
 use Pccomponentes\Amqp\Messenger\MessageBusSusbcriberCallback;
@@ -162,11 +164,13 @@ $connection = new AMQPStreamConnection('ampq-rabbitmq', 5672, 'guest', 'guest', 
 
 $messageBusMiddleware = new class() implements MiddlewareInterface
 {
-    public function handle($message, callable $next)
+    public function handle(Envelope $envelope, StackInterface $stack): Envelope
     {
+        $message = $envelope->getMessage();
         \var_dump($message->message()->getBody());
         $message->ack();
-        return $next($message);
+
+        return $stack->next()->handle($envelope, $stack);
     }
 };
 
@@ -282,3 +286,10 @@ Para ejecutar el comando, basta con escribir en la terminal:
 bin/console subscriber:custom --timeout=10 20
 ```
 En él le estamos indicando al sistema que consuma 20 mensajes, y cuando no haya mensajes en la cola, quedará esperando 10 segundos como máximo, o terminarña de ejecutar.
+## Comprobaciones de desarrollo
+
+Ejecuta `docker compose run -T --rm --no-deps ampq-php composer install` para instalar las dependencias y el hook de GrumPHP. Ejecuta las comprobaciones manualmente con:
+
+```bash
+docker compose run -T --rm --no-deps ampq-php vendor/bin/grumphp run
+```

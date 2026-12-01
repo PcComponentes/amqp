@@ -40,11 +40,11 @@ class SubscriberMessage
 
     public function channel(): AMQPChannel
     {
-        return $this->message()->delivery_info['channel'];
+        return $this->message()->getChannel();
     }
 
     public function deliveryTag(): string
     {
-        return (string) $this->message()->delivery_info['delivery_tag'];
+        return (string) $this->message()->getDeliveryTag();
     }
 }

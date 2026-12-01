@@ -18,11 +18,11 @@ class SubscriberCommandTest extends \PHPUnit\Framework\TestCase
     private $command;
     private $tester;
 
-    public function setUp()
+    public function setUp(): void
     {
         $this->subscriber = $this->getMockBuilder(Subscriber::class)
             ->disableOriginalConstructor()
-            ->setMethods(['listen'])
+            ->onlyMethods(['listen'])
             ->getMock();
 
         $this->command = new SubscriberCommand('test', $this->subscriber);

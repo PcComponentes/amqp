@@ -7,6 +7,7 @@ declare(strict_types=1);
 namespace Pccomponentes\Amqp\Tests\Builder;
 
 use Pccomponentes\Amqp\Builder\MessageBuilder;
+use PhpAmqpLib\Wire\AMQPTable;
 use PHPUnit\Framework\TestCase;
 
 class MessageBuilderTest extends TestCase
@@ -43,7 +44,7 @@ class MessageBuilderTest extends TestCase
                 'message_id' => 'message_id_example',
                 'user_id' => 'user_id_example',
                 'app_id' => 'app_id_example',
-                'application_headers' => [],
+                'application_headers' => new AMQPTable(),
                 'cluster_id' => 'cluster_id_example',
                 'correlation_id' => 'correlation_id_example',
                 'priority' => 100,

@@ -35,11 +35,13 @@ final class SubscriberCommand extends Command
             ->addArgument('quantity', InputArgument::REQUIRED, 'Message quantity to process');
     }
 
-    protected function execute(InputInterface $input, OutputInterface $output): void
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->subscriber->listen(
             (int) $input->getArgument('quantity'),
             (int) $input->getOption('timeout')
         );
+
+        return Command::SUCCESS;
     }
 }

@@ -7,7 +7,9 @@ declare(strict_types=1);
 namespace Pccomponentes\Amqp\Messenger;
 
 use Pccomponentes\Amqp\Publisher\Publisher;
+use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\Middleware\MiddlewareInterface;
+use Symfony\Component\Messenger\Middleware\StackInterface;
 
 class PublisherMiddleware implements MiddlewareInterface
 {
@@ -22,12 +24,14 @@ class PublisherMiddleware implements MiddlewareInterface
         $this->serializer = $serializer;
     }
 
-    public function handle($message, callable $next)
+    public function handle(Envelope $envelope, StackInterface $stack): Envelope
     {
+        $message = $envelope->getMessage();
         $this->publisher->send(
             $this->serializer->serialize($message),
             $this->serializer->routingKey($message)
         );
-        return $next($message);
+
+        return $stack->next()->handle($envelope, $stack);
     }
 }

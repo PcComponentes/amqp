@@ -8,13 +8,14 @@ namespace Pccomponentes\Amqp\Tests\Builder;
 
 use Pccomponentes\Amqp\Builder\QueueBuilder;
 use PhpAmqpLib\Channel\AMQPChannel;
+use PhpAmqpLib\Wire\AMQPTable;
 use PHPUnit\Framework\TestCase;
 
 class QueueBuilderTest extends TestCase
 {
     private $channel;
 
-    public function setUp()
+    public function setUp(): void
     {
         $this->channel = $this->getMockBuilder(AMQPChannel::class)
             ->disableOriginalConstructor()
@@ -59,7 +60,7 @@ class QueueBuilderTest extends TestCase
                 true,
                 true,
                 false,
-                [
+                new AMQPTable([
                     'x-max-priority' =>  5,
                     'x-dead-letter-exchange' => 'dead_example',
                     'x-dead-letter-routing-key' => 'dead_routing',
@@ -70,7 +71,7 @@ class QueueBuilderTest extends TestCase
                     'x-message-ttl' => 8,
                     'x-queue-mode' => 'lazy',
                     'x-overflow' => 'drop-head'
-                ],
+                ]),
                 null
             ],
             $returned

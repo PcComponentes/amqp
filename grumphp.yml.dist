@@ -1,0 +1,16 @@
+grumphp:
+    process_timeout: 3600
+    git_hook_variables:
+        EXEC_GRUMPHP_COMMAND: 'docker compose run -T --rm --no-deps ampq-php'
+    tasks:
+        composer:
+            strict: true
+        phplint:
+            triggered_by: ['php']
+            ignore_patterns: ['#^(?!src/|tests/)#']
+        phpcs:
+            standard: [phpcs.xml.dist]
+            whitelist_patterns: ['#^(src|tests)/#']
+        phpunit:
+            config_file: phpunit.xml.dist
+            always_execute: true

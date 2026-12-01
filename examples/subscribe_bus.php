@@ -5,7 +5,9 @@ use PhpAmqpLib\Connection\AMQPStreamConnection;
 use Pccomponentes\Amqp\Builder\ExchangeBuilder;
 use Pccomponentes\Amqp\Builder\QueueBuilder;
 use \Pccomponentes\Amqp\Builder\BindBuilder;
+use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\Middleware\MiddlewareInterface;
+use Symfony\Component\Messenger\Middleware\StackInterface;
 use Symfony\Component\Messenger\MessageBus;
 use Pccomponentes\Amqp\Builder\BasicConsumeBuilder;
 use Pccomponentes\Amqp\Messenger\MessageBusSusbcriberCallback;
@@ -32,11 +34,13 @@ $bindBuilder->build($channel);
 /* Subscribe */
 $messageBusMiddleware = new class() implements MiddlewareInterface
 {
-    public function handle($message, callable $next)
+    public function handle(Envelope $envelope, StackInterface $stack): Envelope
     {
+        $message = $envelope->getMessage();
         \var_dump($message->message()->getBody());
         $message->ack();
-        return $next($message);
+
+        return $stack->next()->handle($envelope, $stack);
     }
 };
 

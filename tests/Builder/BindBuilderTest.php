@@ -8,13 +8,14 @@ namespace Pccomponentes\Amqp\Tests\Builder;
 
 use Pccomponentes\Amqp\Builder\BindBuilder;
 use PhpAmqpLib\Channel\AMQPChannel;
+use PhpAmqpLib\Wire\AMQPTable;
 use PHPUnit\Framework\TestCase;
 
 class BindBuilderTest extends TestCase
 {
     private $channel;
 
-    public function setUp()
+    public function setUp(): void
     {
         $this->channel = $this->getMockBuilder(AMQPChannel::class)
             ->disableOriginalConstructor()
@@ -44,7 +45,7 @@ class BindBuilderTest extends TestCase
                 'exchange_example',
                 'routing_key_example',
                 false,
-                [],
+                new AMQPTable(),
                 null
             ],
             $returned
