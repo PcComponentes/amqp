@@ -1,6 +1,7 @@
 {
   "name": "pccomponentes/amqp",
   "description": "Amqp simple implementation",
+  "abandoned": true,
   "authors": [
     {
       "name": "Juan G. Rodríguez Carrión"
