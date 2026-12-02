@@ -1,4 +1,7 @@
 # Utilidades para mensajería AMQP
+
+> **Librería abandonada.** Esta librería ya no recibe mantenimiento.
+
 Esta biblioteca proporciona una serie de utilidades para lidiar con sistemas de mensajería basados en el protocolo AMQP 0.9.1, y en especial con [Rabbit MQ](https://www.rabbitmq.com/). Entre las utilidades también se incluyen adaptadores a middlewares del bus de symfony para publicar, y un comando de consola para consumir.
 
 Las herramientas disponibles en este repositorio son en su mayoría clases de alto nivel que usan intensivamente clases de bajo nivel que trae la implementación en PHP del cliente Rabbit, que puedes encontrar en [https://github.com/php-amqplib/php-amqplib]().
